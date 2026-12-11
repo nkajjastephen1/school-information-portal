@@ -1,0 +1,80 @@
+:root {
+  --navy: #1a2a4f;
+  --gold: #c9a227;
+  --bg: #f7f8fa;
+  --text: #222;
+  --card: #fff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 1rem; }
+
+.navbar { background: var(--navy); color: #fff; }
+.navbar-inner { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; flex-wrap: wrap; }
+.brand { color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+.navbar nav { display: flex; gap: 1rem; }
+.navbar nav a { color: #fff; text-decoration: none; }
+.navbar nav a:hover, .navbar nav a:focus-visible { color: var(--gold); }
+.navbar nav a:focus-visible, .brand:focus-visible, .btn:focus-visible, .menu-toggle:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+.menu-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+
+@media (max-width: 768px) {
+  .menu-toggle { display: block; }
+  .navbar nav { display: none; width: 100%; flex-direction: column; padding-top: 0.5rem; }
+  .navbar nav.open { display: flex; }
+}
+
+.hero { background: linear-gradient(135deg, #1a2a4f 0%, #294879 100%); color: #fff; padding: clamp(3rem, 8vw, 6rem) 0; text-align: center; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.15; max-width: 800px; margin: 0 auto 1rem; }
+.hero p { margin-bottom: 1.5rem; }
+
+.page { padding: 2rem 0; }
+.page h1 { color: var(--navy); margin-bottom: 1rem; }
+.page h2 { color: var(--navy); margin: 2rem 0 1rem; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+
+.card { background: var(--card); border-radius: 10px; padding: 1.25rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: transform 160ms ease, box-shadow 160ms ease; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(26,42,79,0.13); }
+.card h3 { color: var(--navy); margin: 0.5rem 0; }
+.card p { margin-bottom: 0.75rem; }
+.card time { font-size: 0.85rem; color: #666; }
+
+.badge { display: inline-block; background: var(--gold); color: #fff; padding: 0.25rem 0.6rem; border-radius: 4px; font-size: 0.75rem; }
+
+.btn { display: inline-block; background: var(--navy); color: #fff; padding: 0.6rem 1.2rem; border: none; border-radius: 4px; text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--gold); color: #fff; }
+.btn { transition: background-color 160ms ease, color 160ms ease, transform 160ms ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn.secondary { background: #e0e0e0; color: var(--navy); }
+.btn.active { background: var(--gold); }
+
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+
+.field { margin-bottom: 1rem; display: flex; flex-direction: column; }
+.field label { margin-bottom: 0.25rem; font-weight: 600; }
+.field input, .field textarea { padding: 0.6rem; border: 1px solid #ccc; border-radius: 4px; font: inherit; }
+.field textarea { min-height: 120px; }
+.error { color: #c0392b; font-size: 0.85rem; }
+.success { color: #27ae60; font-weight: 600; margin-bottom: 1rem; }
+.filetype { font-size: 0.85rem; color: #666; }
+.search-field { display: flex; flex-direction: column; gap: 0.35rem; max-width: 520px; margin: 0 0 1.25rem; font-weight: 600; }
+.search-field input { width: 100%; padding: 0.7rem 0.8rem; border: 1px solid #b8c0cc; border-radius: 6px; font: inherit; background: #fff; }
+.search-field input:focus-visible, .field input:focus-visible, .field textarea:focus-visible { outline: 3px solid rgba(201,162,39,0.55); outline-offset: 2px; border-color: var(--navy); }
+.empty-state { padding: 1rem; border-radius: 8px; background: #fff; color: #4c5665; }
+
+.footer { background: var(--navy); color: #fff; padding: 2rem 0; margin-top: 2rem; }
+.footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.footer h4 { margin-bottom: 0.5rem; }
+.footer p { font-size: 0.9rem; }
